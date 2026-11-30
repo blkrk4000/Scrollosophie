@@ -1,7 +1,7 @@
 {
   "titel": "Schopenhauer",
   "autor": "Arthur Schopenhauer",
-  "werk": "Aphorismen zur Lebensweisheit (1851)",
+  "werk": "Aphorismen zur Lebensweisheit",
   "quelle_basis": "https://projekt-gutenberg.org/authors/arthur-schopenhauer/books/aphorismen/chapter/",
   "karten": [
     {
@@ -229,5 +229,6 @@
       "heute": "Mit zwanzig stellt man sich das Leben wie einen Film vor: große Wendungen, klare Höhepunkte, ein Soundtrack. Der Alltag ist dann eher eine Serie mit vielen Füllfolgen. Kein Grund zur Enttäuschung, nur zur Erkenntnis: Das Besondere steckt oft in den kleinen Folgen.",
       "frage": "Welche Erwartung an dein Leben stammt eher aus Filmen und Feeds als aus deiner Wirklichkeit?"
     }
-  ]
+  ],
+  "jahr": 1851
 }

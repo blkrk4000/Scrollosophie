@@ -2,161 +2,139 @@
   "use strict";
   const params = new URLSearchParams(location.search);
   const $ = (id) => document.getElementById(id);
-  const feed = $("feed"), toast = $("toast"), merk = $("merk"), themeBtn = $("theme"), titel = $("titel");
-  const KEY = "ws-likes";
-  const HUES = { "Glück":"#f2b45c","Gesundheit":"#6fd08c","Geld":"#e0b341","Ansehen":"#ff9e64","Arbeit":"#6fd08c",
-    "Zeit":"#8aa4ff","Leben":"#c792ea","Einsamkeit":"#7cc4ff","Menschen":"#ff8fa3","Gelassenheit":"#5fd3c4",
-    "Wahrheit":"#9ad1ff" };
+  const feed = $("feed"), toast = $("toast"), merk = $("merk"), themeBtn = $("theme"), titel = $("titel"), kopfEl = $("kopf"), balken = $("balken");
+  const KEY = "ws-likes", JETZT = new Date().getFullYear();
   let alle = [], autoren = [], autorFilter = (params.get("autor") || "").toLowerCase(), nurGemerkt = false;
-  let likes = new Set();
-
+  let likes = new Set(), io = null;
   try { likes = new Set(JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("ws-likes-schopenhauer") || "[]")); } catch (e) {}
   const saveLikes = () => { try { localStorage.setItem(KEY, JSON.stringify([...likes])); } catch (e) {} };
 
-  const el = (tag, cls, text) => {
-    const n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
+  const SVG = {
+    herz: '<path d="M12 20.5s-7.5-4.6-9.2-9.4C1.700 7.700 3.900 4.800 7 4.800c2 0 3.800 1.100 5 3 1.200-1.900 3-3 5-3 3.100 0 5.300 2.900 4.200 6.300-1.700 4.800-9.200 9.400-9.200 9.400z"/>',
+    teilen: '<path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+    buch: '<path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v16H6.500A2.500 2.500 0 0 0 4 21.500zM4 19V5.500M8 7h8"/>',
+    mond: '<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',
+    sonne: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'
   };
-  const say = (msg) => {
-    toast.textContent = msg; toast.classList.add("show");
-    clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("show"), 1800);
-  };
-  const zahl = () => { $("merkzahl").textContent = likes.size; };
+  const icon = (n) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + SVG[n].replace(/(\d)\.(\d)00/g, "$1.$2") + "</svg>";
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const say = (m) => { toast.textContent = m; toast.classList.add("show"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("show"), 1800); };
+  const zahl = () => { $("merkzahl").textContent = likes.size; merk.setAttribute("aria-pressed", String(nurGemerkt)); };
+  const sichtbar = () => alle.filter(k => (!autorFilter || k.autorId === autorFilter) && (!nurGemerkt || likes.has(k.id)));
 
-  function sichtbar() {
-    return alle.filter(k => (!autorFilter || k.autorId === autorFilter) && (!nurGemerkt || likes.has(k.id)));
+  function theme() { return document.documentElement.dataset.theme; }
+  function meta() {
+    const on = feed.querySelector(".card.an") || feed.querySelector(".card");
+    const c = on ? getComputedStyle(on).backgroundColor : "#131a2a";
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", c);
   }
+  function themeIcon() { $("themeicon").innerHTML = SVG[theme() === "dark" ? "sonne" : "mond"]; }
+
   function kopf() {
     const a = autoren.find(x => x.id === autorFilter);
     titel.textContent = a ? a.name + " ✕" : "Wissensscrolling";
-    titel.setAttribute("aria-label", a ? "Autorenfilter aufheben" : "Wissensscrolling");
-    document.title = a ? a.name + " · Wissensscrolling" : "Wissensscrolling";
+    if (a) titel.dataset.filter = "1"; else delete titel.dataset.filter;
+    titel.setAttribute("aria-label", a ? "Filter „" + a.name + "“ aufheben" : "Wissensscrolling");
+    document.title = a ? a.name + " – Wissensscrolling" : "Wissensscrolling";
   }
   function setAutor(id) {
     autorFilter = id; kopf(); renderFeed();
     const u = new URL(location.href); id ? u.searchParams.set("autor", id) : u.searchParams.delete("autor");
     history.replaceState(null, "", u.pathname + u.search);
   }
-
   async function teilen(k) {
     const text = "„" + k.original + "“\n– " + k.autor;
     const url = location.href.split("#")[0].split("?")[0] + "#" + k.id;
     try {
-      if (navigator.share) { await navigator.share({ title: "Wissensscrolling", text, url }); return; }
-      await navigator.clipboard.writeText(text + "\n" + url);
-      say("Zitat kopiert");
-    } catch (e) { /* abgebrochen */ }
+      if (navigator.share) await navigator.share({ text, url });
+      else { await navigator.clipboard.writeText(text + "\n" + url); say("Kopiert"); }
+    } catch (e) {}
   }
 
-  function karte(k, i, n) {
-    const c = el("article", "card");
-    c.id = k.id;
-    c.style.setProperty("--hue", HUES[k.thema] || "#f2b45c");
-    c.append(el("span", "pill", k.thema));
-    c.append(el("p", "quote", k.original));
-    const src = el("button", "src", k.autor + " · " + (k.werk ? k.werk + " · " : "") + k.kapitel);
-    src.type = "button";
-    src.setAttribute("aria-label", "Nur Zitate von " + k.autor + " zeigen");
-    src.addEventListener("click", () => setAutor(k.autorId));
-    c.append(src);
+  function karte(k) {
+    const c = el("article", "card pal-" + k.autorId); c.id = k.id;
+    const o = el("div", "oben");
+    o.append(el("span", "thema", k.thema));
+    o.append(el("blockquote", "zitat", k.original));
+    const q = el("button", "quelle"); q.type = "button";
+    q.setAttribute("aria-label", "Nur Zitate von " + k.autor + " zeigen");
+    q.append(el("b", null, k.autor), el("span", null, k.werk + ", " + k.jahr));
+    if (k.kapitel) q.append(el("span", null, k.kapitel));
+    q.onclick = () => setAutor(k.autorId);
+    o.append(q);
 
-    const h = el("section", "heute");
-    h.append(el("h2", null, "Einfach erklärt"), el("p", null, k.heute));
-    c.append(h);
+    const b = el("section", "blatt");
+    const alter = JETZT - k.jahr;
+    b.append(el("span", "naht", "Einfach erklärt, " + alter + " Jahre später"));
+    b.append(el("p", "erklaert", k.heute));
+    const f = el("div", "frage"); f.append(el("span", "fz", "?"), el("p", null, k.frage)); b.append(f);
 
-    const f = el("section", "frage");
-    f.append(el("h2", null, "Denkanstoß"), el("p", null, k.frage));
-    c.append(f);
-
-    c.append(el("span", "count", (i + 1) + "/" + n));
-
-    const a = el("div", "actions");
-    const herz = el("button", "act", "♥");
-    herz.type = "button"; herz.setAttribute("aria-label", "Merken");
-    herz.setAttribute("aria-pressed", String(likes.has(k.id)));
-    herz.addEventListener("click", () => {
+    const a = el("div", "aktionen");
+    const h = el("button", "akt"); h.type = "button";
+    const hz = () => { h.setAttribute("aria-pressed", String(likes.has(k.id))); h.innerHTML = icon("herz") + "<span>" + (likes.has(k.id) ? "Gemerkt" : "Merken") + "</span>"; };
+    hz();
+    h.onclick = () => {
       likes.has(k.id) ? likes.delete(k.id) : likes.add(k.id);
-      herz.setAttribute("aria-pressed", String(likes.has(k.id)));
-      saveLikes(); zahl();
+      saveLikes(); hz(); zahl(); h.classList.remove("herz-pop"); void h.offsetWidth; h.classList.add("herz-pop");
       say(likes.has(k.id) ? "Gemerkt" : "Entfernt");
-    });
-    const share = el("button", "act", "↗");
-    share.type = "button"; share.setAttribute("aria-label", "Teilen");
-    share.addEventListener("click", () => teilen(k));
-    const q = el("a", "act", "§");
-    q.href = k.quelleUrl; q.target = "_blank"; q.rel = "noopener";
-    q.setAttribute("aria-label", "Originaltext lesen");
-    a.append(herz, share, q);
-    c.append(a);
+    };
+    const t = el("button", "akt"); t.type = "button"; t.innerHTML = icon("teilen") + "<span>Teilen</span>"; t.onclick = () => teilen(k);
+    const s = el("a", "akt"); s.href = k.quelleUrl; s.target = "_blank"; s.rel = "noopener";
+    s.setAttribute("aria-label", "Original lesen" + (k.ausgabe ? " (" + k.ausgabe + ")" : ""));
+    s.innerHTML = icon("buch") + "<span>Original</span>";
+    a.append(h, t, s); b.append(a);
+    c.append(o, b);
     return c;
   }
 
   function renderFeed() {
+    if (io) io.disconnect();
+    feed.textContent = ""; feed.scrollTop = 0;
     const liste = sichtbar();
-    feed.replaceChildren();
     if (!liste.length) {
-      feed.append(el("div", "leer", nurGemerkt
-        ? "Noch nichts gemerkt. Tippe bei einem Zitat auf das Herz." : "Keine Zitate."));
-      return;
+      feed.append(el("div", "leer", nurGemerkt ? "Noch nichts gemerkt. Tippe unter einem Zitat auf Merken." : "Keine Zitate gefunden."));
+      kopfEl.className = "kopf"; balken.style.width = "0"; return;
     }
-    liste.forEach((k, i) => feed.append(karte(k, i, liste.length)));
-    feed.scrollTop = 0;
+    liste.forEach(k => feed.append(karte(k)));
+    io = new IntersectionObserver((es) => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      feed.querySelectorAll(".card.an").forEach(n => n.classList.remove("an"));
+      e.target.classList.add("an");
+      kopfEl.className = "kopf " + [...e.target.classList].find(x => x.startsWith("pal-"));
+      const i = [...feed.children].indexOf(e.target);
+      balken.style.width = ((i + 1) / liste.length * 100) + "%";
+      meta();
+    }), { root: feed, threshold: 0.6 });
+    [...feed.children].forEach(n => io.observe(n));
+    const first = feed.firstElementChild; first.classList.add("an");
+    kopfEl.className = "kopf " + ([...first.classList].find(x => x.startsWith("pal-")) || "");
+    requestAnimationFrame(() => document.documentElement.classList.add("anim"));
+    if (location.hash.length > 1) { const z = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (z && z.parentNode === feed) z.scrollIntoView(); }
+    meta();
   }
 
-  const shuffle = (arr) => {
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
+  merk.onclick = () => { nurGemerkt = !nurGemerkt; zahl(); renderFeed(); };
+  titel.onclick = () => { if (autorFilter) setAutor(""); else { feed.scrollTo({ top: 0, behavior: "smooth" }); } };
+  themeBtn.onclick = () => {
+    const n = theme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = n;
+    try { localStorage.setItem("ws-theme", n); } catch (e) {}
+    themeIcon(); meta();
   };
 
-  merk.addEventListener("click", () => {
-    nurGemerkt = !nurGemerkt;
-    merk.setAttribute("aria-pressed", String(nurGemerkt));
-    renderFeed();
-  });
-  const icon = () => { themeBtn.textContent = document.documentElement.dataset.theme === "light" ? "☾" : "☀"; };
-  icon();
-  themeBtn.addEventListener("click", () => {
-    const t = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = t; icon();
-    try { localStorage.setItem("ws-theme", t); } catch (e) {}
-    const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = t === "light" ? "#f6f3ec" : "#0e1116";
-  });
-  titel.addEventListener("click", () => { if (autorFilter) setAutor(""); });
-
-  async function start() {
-    try {
-      const idx = await (await fetch("data/index.json", { cache: "no-cache" })).json();
-      const dateien = await Promise.all(idx.autoren.map(async (id) => {
-        const r = await fetch("data/" + id + ".json", { cache: "no-cache" });
-        if (!r.ok) throw new Error(id);
-        return [id, await r.json()];
-      }));
-      for (const [id, d] of dateien) {
-        autoren.push({ id, name: d.autor });
-        for (const k of d.karten) {
-          const seite = k.seite || "";
-          alle.push(Object.assign({}, k, {
-            autorId: id, autor: d.autor,
-            werk: k.werk || "",
-            quelleUrl: /^https?:/.test(seite) ? seite : (d.quelle_basis || "") + seite
-          }));
-        }
-      }
-    } catch (e) {
-      feed.append(el("div", "leer", "Daten konnten nicht geladen werden."));
-      return;
+  async function laden() {
+    const idx = await (await fetch("data/index.json")).json();
+    for (const id of idx.autoren) {
+      const d = await (await fetch("data/" + id + ".json")).json();
+      autoren.push({ id, name: d.autor });
+      d.karten.forEach(k => alle.push(Object.assign({}, k, {
+        autorId: id, autor: d.autor, werk: k.werk || d.werk, jahr: k.jahr || d.jahr,
+        quelleUrl: /^http/.test(k.seite) ? k.seite : d.quelle_basis + k.seite
+      })));
     }
+    for (let i = alle.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [alle[i], alle[j]] = [alle[j], alle[i]]; }
     if (!autoren.some(a => a.id === autorFilter)) autorFilter = "";
-    shuffle(alle);
-    kopf(); zahl(); renderFeed();
-    const ziel = location.hash.slice(1);
-    if (ziel && document.getElementById(ziel)) document.getElementById(ziel).scrollIntoView();
+    kopf(); zahl(); themeIcon(); renderFeed();
   }
-  start();
+  laden().catch(() => { feed.textContent = ""; feed.append(el("div", "leer", "Zitate konnten nicht geladen werden. Seite neu laden.")); });
 })();
