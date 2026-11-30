@@ -5,9 +5,9 @@
   const $ = (id) => document.getElementById(id);
   const feed = $("feed"), toast = $("toast"), merk = $("merk"), themeBtn = $("theme");
   const KEY = "ws-likes-" + thema;
-  const HUES = { "Glück":"#f2b45c","Gesundheit":"#6fd08c","Leben":"#c792ea","Einsamkeit":"#7cc4ff",
+  const HUES = { "Glück":"#f2b45c","Gesundheit":"#6fd08c","Geld":"#e0b341","Ansehen":"#ff9e64","Arbeit":"#6fd08c","Zeit":"#8aa4ff","Leben":"#c792ea","Einsamkeit":"#7cc4ff",
                  "Menschen":"#ff8fa3","Gelassenheit":"#5fd3c4" };
-  let daten = null, filter = "Alle", likes = new Set();
+  let daten = null, reihenfolge = [], filter = "Alle", likes = new Set();
 
   try { likes = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
   const saveLikes = () => { try { localStorage.setItem(KEY, JSON.stringify([...likes])); } catch (e) {} };
@@ -24,7 +24,7 @@
   };
 
   function sichtbar() {
-    return daten.karten.filter(k =>
+    return reihenfolge.filter(k =>
       filter === "Gemerkt" ? likes.has(k.id) : true);
   }
 
@@ -47,7 +47,7 @@
     c.append(el("p", "src", daten.autor + " · " + k.kapitel));
 
     const h = el("section", "heute");
-    h.append(el("h2", null, "Übersetzt in 2026"), el("p", null, k.heute));
+    h.append(el("h2", null, "Einfach erklärt"), el("p", null, k.heute));
     c.append(h);
 
     const f = el("section", "frage");
@@ -114,6 +114,11 @@
     } catch (e) {
       feed.append(el("div", "leer", "Daten konnten nicht geladen werden."));
       return;
+    }
+    reihenfolge = daten.karten.slice();
+    for (let i = reihenfolge.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [reihenfolge[i], reihenfolge[j]] = [reihenfolge[j], reihenfolge[i]];
     }
     document.title = daten.titel + " · Wissensscrolling";
     $("titel").textContent = daten.titel;

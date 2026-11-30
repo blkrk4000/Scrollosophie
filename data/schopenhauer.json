@@ -3,14 +3,14 @@
   "untertitel": "Wissensscrolling statt Doomscrolling",
   "autor": "Arthur Schopenhauer",
   "werk": "Aphorismen zur Lebensweisheit (1851)",
-  "quelle_basis": "https://www.projekt-gutenberg.org/schopenh/aphorism/",
+  "quelle_basis": "https://projekt-gutenberg.org/authors/arthur-schopenhauer/books/aphorismen/chapter/",
   "karten": [
     {
       "id": "gluecklich-genuegen",
       "thema": "Glück",
       "original": "Mit größtem Rechte sagt also Aristoteles: das Glück gehört denen, die sich selber genügen.",
       "kapitel": "Kapitel II · Von dem, was einer ist",
-      "seite": "chap004.html",
+      "seite": "4",
       "heute": "Glück, das von außen kommt, ist wie ein Handyakku bei 12 %: Du bist abhängig vom nächsten Ladekabel. Wer sich selbst genügt, hat einen eigenen Akku. Likes, Lob und Gehaltserhöhung sind nett, aber du hängst nicht mehr daran.",
       "frage": "Woran hängt dein Wohlbefinden diese Woche: an etwas, das du selbst in der Hand hast, oder an der Reaktion anderer?"
     },
@@ -19,7 +19,7 @@
       "thema": "Gesundheit",
       "original": "Überhaupt aber beruhen 9/10 unseres Glückes allein auf der Gesundheit.",
       "kapitel": "Kapitel II · Von dem, was einer ist",
-      "seite": "chap004.html",
+      "seite": "4",
       "heute": "Gesundheit ist das Betriebssystem. Die schönste App läuft schlecht, wenn das System ruckelt. Mit Schlafmangel und Dauerstress wird selbst der Traumurlaub zäh, mit guter Verfassung macht ein ganz normaler Dienstag Spaß.",
       "frage": "Was würdest du für dein Betriebssystem tun, wenn es eine App wäre, die du täglich brauchst?"
     },
@@ -28,7 +28,7 @@
       "thema": "Glück",
       "original": "Wer eben fröhlich ist hat allemal Ursache es zu sein: nämlich eben diese, daß er es ist.",
       "kapitel": "Kapitel II · Von dem, was einer ist",
-      "seite": "chap004.html",
+      "seite": "4",
       "heute": "Gute Laune braucht keinen Grund, sie ist selbst der Grund. Wie ein Lieblingssong: Du fragst nicht, warum er dir gefällt, du hörst ihn einfach gern. Und umgekehrt: Dieselbe Situation fühlt sich mit schlechter Stimmung ganz anders an.",
       "frage": "Wann hast du zuletzt gute Laune gehabt, ohne dass es einen Anlass gab?"
     },
@@ -37,7 +37,7 @@
       "thema": "Leben",
       "original": "Der allgemeine Überblick zeigt uns, als die beiden Feinde des menschlichen Glückes, den Schmerz und die Langeweile.",
       "kapitel": "Kapitel II · Von dem, was einer ist",
-      "seite": "chap004.html",
+      "seite": "4",
       "heute": "Zwei Gegner, ein Pendel: Ist alles schwer, wollen wir Ruhe. Ist alles ruhig, scrollen wir uns zu Tode. Langeweile ist der Grund, warum wir in der Warteschlange sofort zum Handy greifen.",
       "frage": "Was machst du in den ersten 10 Sekunden Leerlauf, und was sagt das über dich?"
     },
@@ -46,7 +46,7 @@
       "thema": "Glück",
       "original": "Vor diesem Elende bewahrt nichts so sicher, als der innere Reichtum, der Reichtum des Geistes.",
       "kapitel": "Kapitel II · Von dem, was einer ist",
-      "seite": "chap004.html",
+      "seite": "4",
       "heute": "Gemeint ist die Langeweile. Wer innen etwas hat, Interessen, Ideen, Neugier, ist auch im Zug ohne WLAN nicht verloren. Das ist wie ein Offline-Modus für dein Leben: Alles Wichtige ist schon heruntergeladen.",
       "frage": "Was würdest du tun, wenn du einen ganzen Tag ohne Handy und Termine hättest?"
     },
@@ -55,7 +55,7 @@
       "thema": "Einsamkeit",
       "original": "Denn in der Einsamkeit, als wo jeder auf sich selbst zurückgewiesen ist, da zeigt sich, was er an sich selber hat.",
       "kapitel": "Kapitel II · Von dem, was einer ist",
-      "seite": "chap004.html",
+      "seite": "4",
       "heute": "Alleinsein ist der ehrlichste Test. Ohne Publikum, Chat und Ablenkung merkst du, ob du gern mit dir selbst Zeit verbringst. Wie ein Stresstest: Erst wenn die Verbindung wegfällt, siehst du, was wirklich in dir läuft.",
       "frage": "Fühlt sich ein Abend allein für dich eher wie Freiheit oder wie Leere an?"
     },
@@ -64,7 +64,7 @@
       "thema": "Menschen",
       "original": "Demgemäß wird man, im ganzen, finden, daß jeder in dem Maße gesellig ist, wie er geistig arm und überhaupt gemein ist.",
       "kapitel": "Kapitel II · Von dem, was einer ist",
-      "seite": "chap004.html",
+      "seite": "4",
       "heute": "Schopenhauer teilt hier ordentlich aus, und er übertreibt bewusst. Der Kern: Wer mit sich allein nichts anfangen kann, braucht ständig Gesellschaft als Ablenkung. Heute würde er sagen: Wer nie ohne Gruppenchat ist, flieht manchmal vor sich selbst. Das ist seine Meinung, nicht die Wahrheit.",
       "frage": "Suchst du Gesellschaft, weil du sie willst, oder weil Stille dich unruhig macht?"
     },
@@ -73,7 +73,7 @@
       "thema": "Einsamkeit",
       "original": "Darum führt die Eminenz des Geistes zur Ungeselligkeit.",
       "kapitel": "Kapitel II · Von dem, was einer ist",
-      "seite": "chap004.html",
+      "seite": "4",
       "heute": "Wer viel im Kopf hat, wird wählerisch mit seiner Zeit. Nicht aus Arroganz, sondern weil Smalltalk sich anfühlt wie ein 2-Euro-Streamingabo, wenn man sonst Kino gewohnt ist. Wenige, dafür gute Gespräche statt viele flache.",
       "frage": "Mit wem würdest du gern mehr tiefe Gespräche führen, und mit wem weniger Smalltalk?"
     },
@@ -82,7 +82,7 @@
       "thema": "Gelassenheit",
       "original": "Nicht die Dinge, sondern die Meinungen über die Dinge erregen die Menschen.",
       "kapitel": "Kapitel II · Von dem, was einer ist (Schopenhauer zitiert hier Epiktet)",
-      "seite": "chap004.html",
+      "seite": "4",
       "heute": "Nicht das Ereignis nervt, sondern die Geschichte, die wir uns dazu erzählen. Eine unbeantwortete Nachricht ist nur ein Häkchen. Das Drama entsteht im Kopf: „Er ignoriert mich.“ Wer die Story ändert, ändert das Gefühl.",
       "frage": "Welche Geschichte erzählst du dir gerade über etwas, das eigentlich nur ein Fakt ist?"
     },
@@ -91,9 +91,99 @@
       "thema": "Menschen",
       "original": "Dementsprechend macht die Eitelkeit gesprächig, der Stolz schweigsam.",
       "kapitel": "Kapitel IV · Von dem, was einer vorstellt",
-      "seite": "chap006.html",
+      "seite": "6",
       "heute": "Eitel ist, wer gesehen werden will, deshalb Dauerstory und Dauerposting. Stolz ist, wer weiß, was er wert ist, und es nicht beweisen muss. Der Unterschied: Der Eine braucht die Bühne, der Andere nicht.",
       "frage": "Bei welchem deiner letzten Posts oder Sätze ging es mehr um Wirkung als um Inhalt?"
+    },
+    {
+      "id": "reichtum-seewasser",
+      "thema": "Geld",
+      "original": "Der Reichtum gleicht dem Seewasser: je mehr man davon trinkt, desto durstiger wird man.",
+      "kapitel": "Kapitel III · Von dem, was einer hat",
+      "seite": "5",
+      "heute": "Wie bei Zucker oder Social Media: Das Ziel verschiebt sich mit jedem Schluck. Wer 3.000 Euro verdient, glaubt, mit 4.000 wäre er zufrieden. Mit 4.000 sind es dann 5.000. Mehr Geld stillt den Durst nicht, es macht ihn nur größer.",
+      "frage": "Bei welchem Betrag würdest du sagen: Das reicht mir? Hast du dir diese Zahl schon einmal aufgeschrieben?"
+    },
+    {
+      "id": "ehre-meinung",
+      "thema": "Ansehen",
+      "original": "Die Ehre ist, objektiv, die Meinung anderer von unserm Wert, und subjektiv, unsere Furcht vor dieser Meinung.",
+      "kapitel": "Kapitel IV · Von dem, was einer vorstellt",
+      "seite": "6",
+      "heute": "Ehre besteht aus zwei Teilen: Was andere über dich denken, und wie sehr du dich davor fürchtest. Der zweite Teil ist der größere. Er steuert, was wir posten, anziehen und nicht sagen, obwohl uns niemand zwingt.",
+      "frage": "Was hast du zuletzt nicht getan oder gesagt, nur weil du Angst vor der Meinung anderer hattest?"
+    },
+    {
+      "id": "nationalstolz",
+      "thema": "Ansehen",
+      "original": "Die wohlfeilste Art des Stolzes hingegen ist der Nationalstolz.",
+      "kapitel": "Kapitel IV · Von dem, was einer vorstellt",
+      "seite": "6",
+      "heute": "Wohlfeil heißt billig. Stolz auf etwas, wofür man nichts geleistet hat, ist wie ein Siegerpokal, den man auf dem Flohmarkt gekauft hat. Ob das für jede Form von Zugehörigkeit gilt, kannst du selbst entscheiden: Schopenhauer ist hier bewusst scharf.",
+      "frage": "Worauf bist du stolz, das du dir selbst erarbeitet hast?"
+    },
+    {
+      "id": "orden",
+      "thema": "Ansehen",
+      "original": "Orden sind Wechselbriefe, gezogen auf die öffentliche Meinung: ihr Wert beruht auf dem Kredit des Ausstellers.",
+      "kapitel": "Kapitel IV · Von dem, was einer vorstellt",
+      "seite": "6",
+      "heute": "Ein Orden ist ein Scheck, der nur gilt, wenn alle ihn einlösen. Heute heißen die Orden blauer Haken, Titel, Follower-Zahl oder Statussymbol. Sie sind so viel wert wie das Vertrauen in den, der sie vergibt.",
+      "frage": "Welches Statussymbol bedeutet dir etwas, und wer garantiert eigentlich seinen Wert?"
+    },
+    {
+      "id": "ruhm-ehre",
+      "thema": "Ansehen",
+      "original": "Ruhm muß daher erst erworben werden: die Ehre hingegen braucht bloß nicht verloren zu gehen.",
+      "kapitel": "Kapitel IV · Von dem, was einer vorstellt",
+      "seite": "6",
+      "heute": "Einen guten Ruf hat man standardmäßig, man muss ihn nur nicht verspielen. Bekannt zu werden dagegen verlangt eine echte Leistung. Das ist der Unterschied zwischen Reputation und Reichweite: Die eine verliert man durch Fehler, die andere gewinnt man nur durch Außergewöhnliches.",
+      "frage": "Willst du eher bekannt sein oder verlässlich? Was würdest du für das eine aufgeben?"
+    },
+    {
+      "id": "maulwurf",
+      "thema": "Arbeit",
+      "original": "Sich zu mühen und mit dem Widerstande zu kämpfen ist dem Menschen Bedürfnis, wie dem Maulwurf das Graben.",
+      "kapitel": "Kapitel V · Paränesen und Maximen",
+      "seite": "7",
+      "heute": "Der Mensch ist nicht für Dauerurlaub gebaut. Ein Spiel ohne Gegner und ohne Level ist nach einer Stunde langweilig. Wir brauchen Widerstand wie Muskeln Gewicht: Ohne Reibung gibt es weder Fortschritt noch Zufriedenheit.",
+      "frage": "An welchem Widerstand wächst du gerade, auch wenn er nervt?"
+    },
+    {
+      "id": "nicht-sehr-gluecklich",
+      "thema": "Glück",
+      "original": "Denn um nicht sehr unglücklich zu werden, ist das sicherste Mittel, daß man nicht verlange, sehr glücklich zu sein.",
+      "kapitel": "Kapitel V · Paränesen und Maximen",
+      "seite": "7",
+      "heute": "Wer perfektes Glück erwartet, erlebt jeden normalen Tag als Enttäuschung. Wie beim Urlaubsfoto: Die Realität verliert gegen den Filter. Senk die Erwartung, und aus dem Alltag wird plötzlich ein guter Tag.",
+      "frage": "Welche Erwartung an dein Leben oder deine Woche ist so hoch, dass sie dich eher enttäuscht als antreibt?"
+    },
+    {
+      "id": "einsamkeit-lernen",
+      "thema": "Einsamkeit",
+      "original": "Ein Hauptstudium der Jugend sollte sein, die Einsamkeit ertragen zu lernen.",
+      "kapitel": "Kapitel V · Paränesen und Maximen",
+      "seite": "7",
+      "heute": "Alleinsein ist eine Fähigkeit wie Schwimmen: Wer sie früh lernt, geht später nicht unter. Wer nie ohne Chat, Serie oder Gesellschaft war, erlebt Stille als Notfall. Wer sie geübt hat, erlebt sie als Ruhe.",
+      "frage": "Wann warst du zuletzt bewusst eine Stunde allein, ohne Handy und ohne Ablenkung?"
+    },
+    {
+      "id": "jeder-tag",
+      "thema": "Zeit",
+      "original": "Jeder Tag ist ein kleines Leben – jedes Erwachen und Aufstehen eine kleine Geburt, jeder frische Morgen eine kleine Jugend …",
+      "kapitel": "Kapitel V · Paränesen und Maximen",
+      "seite": "7",
+      "heute": "Ein Tag ist ein Mini-Leben mit Anfang, Mitte und Ende. Das nimmt dem Montag den Schrecken, und es macht jeden Morgen zum Neustart. Wer das ernst nimmt, behandelt seine Tage nicht wie Wiederholungen derselben Folge. (Im Original geht der Satz weiter bis zum Einschlafen als kleinem Tod.)",
+      "frage": "Wie würdest du diesen einen Tag gestalten, wenn er ein ganzes kleines Leben wäre?"
+    },
+    {
+      "id": "alt-werden",
+      "thema": "Zeit",
+      "original": "Man muß alt geworden sein, also lange gelebt haben, um zu erkennen, wie kurz das Leben ist.",
+      "kapitel": "Kapitel VI · Vom Unterschiede der Lebensalter",
+      "seite": "8",
+      "heute": "Wie bei einer Ladeanzeige, die erst am Ende schneller wirkt: Als Kind dauert ein Sommer ewig, im Rückblick rast das Jahr. Die Kürze des Lebens sieht man nur von hinten. Deshalb lohnt es sich, früh so zu planen, als wüsste man es schon.",
+      "frage": "Was würdest du anders priorisieren, wenn du heute schon wüsstest, wie schnell die Zeit vergeht?"
     }
   ]
 }
