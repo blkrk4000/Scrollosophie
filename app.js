@@ -3,7 +3,7 @@
   const params = new URLSearchParams(location.search);
   const thema = (params.get("thema") || "schopenhauer").replace(/[^a-z0-9-]/gi, "");
   const $ = (id) => document.getElementById(id);
-  const feed = $("feed"), chips = $("chips"), toast = $("toast");
+  const feed = $("feed"), toast = $("toast"), merk = $("merk"), themeBtn = $("theme");
   const KEY = "ws-likes-" + thema;
   const HUES = { "Glück":"#f2b45c","Gesundheit":"#6fd08c","Leben":"#c792ea","Einsamkeit":"#7cc4ff",
                  "Menschen":"#ff8fa3","Gelassenheit":"#5fd3c4" };
@@ -25,19 +25,7 @@
 
   function sichtbar() {
     return daten.karten.filter(k =>
-      filter === "Alle" ? true : filter === "Gemerkt" ? likes.has(k.id) : k.thema === filter);
-  }
-
-  function renderChips() {
-    chips.replaceChildren();
-    const themen = ["Alle", ...new Set(daten.karten.map(k => k.thema)), "Gemerkt"];
-    for (const t of themen) {
-      const b = el("button", "chip", t === "Gemerkt" ? "♥ Gemerkt" : t);
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(t === filter));
-      b.addEventListener("click", () => { filter = t; renderChips(); renderFeed(); });
-      chips.append(b);
-    }
+      filter === "Gemerkt" ? likes.has(k.id) : true);
   }
 
   async function teilen(k) {
@@ -75,7 +63,8 @@
     herz.addEventListener("click", () => {
       likes.has(k.id) ? likes.delete(k.id) : likes.add(k.id);
       herz.setAttribute("aria-pressed", String(likes.has(k.id)));
-      saveLikes();
+      saveLikes(); zahl();
+      say(likes.has(k.id) ? "Gemerkt" : "Entfernt");
     });
     const share = el("button", "act", "↗");
     share.type = "button"; share.setAttribute("aria-label", "Teilen");
@@ -100,6 +89,23 @@
     feed.scrollTop = 0;
   }
 
+  function zahl() { $("merkzahl").textContent = likes.size; }
+
+  merk.addEventListener("click", () => {
+    filter = filter === "Gemerkt" ? "Alle" : "Gemerkt";
+    merk.setAttribute("aria-pressed", String(filter === "Gemerkt"));
+    renderFeed();
+  });
+  const icon = () => { themeBtn.textContent = document.documentElement.dataset.theme === "light" ? "☾" : "☀"; };
+  icon();
+  themeBtn.addEventListener("click", () => {
+    const t = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = t; icon();
+    try { localStorage.setItem("ws-theme", t); } catch (e) {}
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = t === "light" ? "#f6f3ec" : "#0e1116";
+  });
+
   async function start() {
     try {
       const r = await fetch("data/" + thema + ".json", { cache: "no-cache" });
@@ -111,8 +117,7 @@
     }
     document.title = daten.titel + " · Wissensscrolling";
     $("titel").textContent = daten.titel;
-    $("untertitel").textContent = daten.untertitel || "";
-    renderChips(); renderFeed();
+    zahl(); renderFeed();
     const ziel = location.hash.slice(1);
     if (ziel && document.getElementById(ziel)) document.getElementById(ziel).scrollIntoView();
   }
