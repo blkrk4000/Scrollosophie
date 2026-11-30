@@ -101,6 +101,156 @@
       "seite": "https://www.gutenberg.org/ebooks/44238",
       "heute": "Ob ein Buch gut ist, entscheidet nicht seine Botschaft, sondern wie es gemacht ist. Das gilt für Filme, Songs und Posts genauso. Frag nicht zuerst: Ist das erlaubt? Sondern: Ist das gut gemacht?",
       "frage": "Welches Buch oder welche Serie hast du nur wegen ihres Rufs gemocht oder abgelehnt, ohne selbst zu urteilen?"
+    },
+    {
+      "id": "w-suende",
+      "thema": "Wahrheit",
+      "original": "Es gibt keine Sünde ausser der Dummheit.",
+      "werk": "In Memoriam Oscar Wilde",
+      "kapitel": "Lehren und Sprüche für die reifere Jugend (1894)",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/in-memoriam-oscar-wilde/chapter/6",
+      "heute": "Wilde meint: Wer etwas Schlimmes tut, ohne nachzudenken, ist das eigentliche Problem. Heute zeigt sich das bei Betrug im Netz, Fehlinvestitionen und unbedachten Posts. Dumm sein heißt hier nicht ungebildet, sondern nicht hinschauen wollen.",
+      "frage": "In welcher Situation hast du zuletzt etwas getan, ohne richtig nachzudenken?"
+    },
+    {
+      "id": "w-selbstliebe",
+      "thema": "Glück",
+      "original": "Selbstliebe ist der Anfang zu einem lebenwährenden Roman.",
+      "werk": "In Memoriam Oscar Wilde",
+      "kapitel": "Lehren und Sprüche für die reifere Jugend (1894)",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/in-memoriam-oscar-wilde/chapter/6",
+      "heute": "Die längste Beziehung deines Lebens ist die zu dir selbst. Wer sich mag, geht mit Fehlern milder um und holt sich weniger Bestätigung von außen. Wilde sagt es mit Augenzwinkern, aber der Kern stimmt: Alles andere baut darauf auf.",
+      "frage": "Wie würdest du mit einem Freund reden, der genau deinen Fehler gemacht hat, und wie redest du stattdessen mit dir?"
+    },
+    {
+      "id": "w-ehrgeiz",
+      "thema": "Arbeit",
+      "original": "Ehrgeiz ist die letzte Zuflucht der Schiffbrüchigen.",
+      "werk": "In Memoriam Oscar Wilde",
+      "kapitel": "Lehren und Sprüche für die reifere Jugend (1894)",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/in-memoriam-oscar-wilde/chapter/6",
+      "heute": "Wer sonst nichts mehr hat, rennt dem Erfolg hinterher. Wilde spottet: Ehrgeiz kann ein Rettungsring für Menschen sein, die innerlich leer sind. Heute heißt das oft Hustle und Karriere um jeden Preis. Gesunder Ehrgeiz entsteht aus Lust, nicht aus Leere.",
+      "frage": "Treibt dich dein Ehrgeiz an, oder rennst du vor etwas weg?"
+    },
+    {
+      "id": "w-vorsaetze",
+      "thema": "Arbeit",
+      "original": "Gute Vorsätze sind Checks, die man auf eine Bank zieht, bei der man kein Konto hat.",
+      "werk": "In Memoriam Oscar Wilde",
+      "kapitel": "Lehren und Sprüche für die reifere Jugend (1894)",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/in-memoriam-oscar-wilde/chapter/6",
+      "heute": "Ein Vorsatz ohne Plan ist wie ein ungedeckter Scheck: Er sieht gut aus, bis man ihn einlösen will. Das erklärt, warum Neujahrsvorsätze im Februar verpuffen. Gedeckt ist ein Vorsatz erst, wenn er einen festen Termin und einen ersten kleinen Schritt hat.",
+      "frage": "Welchen Vorsatz hast du, und wann genau machst du den ersten Schritt?"
+    },
+    {
+      "id": "w-ratschlaege",
+      "thema": "Menschen",
+      "original": "Es ist immer albern, Ratschläge zu geben, aber gute Ratschläge zu geben ist verhängnisvoll.",
+      "werk": "In Memoriam Oscar Wilde",
+      "kapitel": "Lehren und Sprüche für die reifere Jugend (1894)",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/in-memoriam-oscar-wilde/chapter/6",
+      "heute": "Ungebetene Ratschläge nerven, gute Ratschläge noch mehr, weil sie dem anderen die eigene Entscheidung abnehmen. Wer wirklich helfen will, fragt zuerst, ob der andere überhaupt einen Rat sucht. Manchmal reicht Zuhören.",
+      "frage": "Wem hast du zuletzt einen Rat gegeben, den er nicht gefragt hat?"
+    },
+    {
+      "id": "w-moralitaet",
+      "thema": "Menschen",
+      "original": "Moralität ist eine Pose; wir wenden sie gegen Leute an, die uns unangenehm sind.",
+      "werk": "In Memoriam Oscar Wilde",
+      "kapitel": "Lehren und Sprüche für die reifere Jugend (1894)",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/in-memoriam-oscar-wilde/chapter/6",
+      "heute": "Wilde übertreibt, aber er trifft einen Punkt: Empörung ist oft bequem, besonders gegenüber Menschen, die wir ohnehin nicht mögen. Das erklärt manchen Shitstorm. Prüfe, ob du für dich dieselben Maßstäbe anlegst wie für andere.",
+      "frage": "Wo misst du andere strenger als dich selbst?"
+    },
+    {
+      "id": "w-cyniker",
+      "thema": "Geld",
+      "original": "Ein Cyniker ist ein Mensch, der von allen Dingen den Preis und von keinem den Wert weiss.",
+      "werk": "In Memoriam Oscar Wilde",
+      "kapitel": "Lehren und Sprüche für die reifere Jugend (1894)",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/in-memoriam-oscar-wilde/chapter/6",
+      "heute": "Heute weiß man von jedem Produkt den Preis, von Rabatt-Apps bis zum Preisvergleich, aber selten, was es einem wirklich bedeutet. Wilde nennt das Zynismus. Der Gegenentwurf: Frag bei einer Anschaffung nicht nur, was sie kostet, sondern was sie dir wert ist.",
+      "frage": "Was hast du zuletzt gekauft, das du nur wegen des Preises wolltest, nicht wegen des Wertes?"
+    },
+    {
+      "id": "w-zeit-geld",
+      "thema": "Zeit",
+      "original": "Zeit ist Geldverschwendung.",
+      "werk": "In Memoriam Oscar Wilde",
+      "kapitel": "Lehren und Sprüche für die reifere Jugend (1894)",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/in-memoriam-oscar-wilde/chapter/6",
+      "heute": "Der umgekehrte Satz lautet: Zeit ist Geld. Wilde dreht ihn um. Wer Zeit nur nach Verdienst misst, verschwendet das Wertvollste. Ein Spaziergang, ein langes Gespräch oder Nichtstun bringt kein Geld, aber oft das, was Geld nicht kaufen kann.",
+      "frage": "Wofür nimmst du dir Zeit, obwohl es nichts einbringt, und möchtest du davon mehr?"
+    },
+    {
+      "id": "w-reden",
+      "thema": "Menschen",
+      "original": "Wer über andere redet, ist meistens langweilig.",
+      "werk": "In Memoriam Oscar Wilde",
+      "kapitel": "Lehren und Sprüche für die reifere Jugend (1894)",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/in-memoriam-oscar-wilde/chapter/6",
+      "heute": "Gespräche über Dritte sind wie Fast Food: sättigen kurz, nähren nicht. Interessante Menschen reden über Ideen, Erlebnisse und Fragen. Wenn ein Gespräch nur aus Lästern besteht, fehlt meist etwas Eigenes zu erzählen.",
+      "frage": "Worüber hast du zuletzt ein Gespräch geführt, das du später als wirklich gut empfunden hast?"
+    },
+    {
+      "id": "w-nett",
+      "thema": "Menschen",
+      "original": "Man kann immer nett gegen die sein, die einen nichts angehn.",
+      "werk": "In Memoriam Oscar Wilde",
+      "kapitel": "Lehren und Sprüche für die reifere Jugend (1894)",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/in-memoriam-oscar-wilde/chapter/6",
+      "heute": "Zu Fremden ist Höflichkeit leicht, weil nichts auf dem Spiel steht. Schwer wird es bei Familie und engen Freunden. Wilde kratzt hier an einer Wahrheit: Nähe macht reizbar. Wer die Menschen liebt, die ihn betreffen, sollte ihnen die Höflichkeit nicht sparen.",
+      "frage": "Wem gegenüber bist du am wenigsten höflich, obwohl er dir am wichtigsten ist?"
+    },
+    {
+      "id": "w-alter",
+      "thema": "Zeit",
+      "original": "Die Tragödie des Alters liegt nicht darin, dass man alt wird, sondern dass man jung ist.",
+      "werk": "In Memoriam Oscar Wilde",
+      "kapitel": "Lehren und Sprüche für die reifere Jugend (1894)",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/in-memoriam-oscar-wilde/chapter/6",
+      "heute": "Der Körper altert, der Geist bleibt in sich selbst 25. Das Gefühl, innerlich jung zu sein und im Spiegel einen Fremden zu sehen, kennen viele ab 40. Wilde sagt es mit Wehmut und Humor: Das eigentliche Problem ist nicht das Alter, sondern der Widerspruch.",
+      "frage": "Wie alt fühlst du dich innerlich, und wie gehst du mit der Zahl in deinem Ausweis um?"
+    },
+    {
+      "id": "w-versuchung",
+      "thema": "Leben",
+      "original": "Der einzige Weg, eine Versuchung zu bestehen, ist, sich ihr hinzugeben.",
+      "werk": "Das Bildnis des Dorian Gray",
+      "kapitel": "Zweites Kapitel, gesprochen von Lord Henry",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/das-bildnis-des-dorian-gray/chapter/4",
+      "heute": "Das ist eine Pointe, keine Anleitung. Lord Henry meint: Was man sich verbietet, beschäftigt einen umso mehr. Das kennt jeder, der eine Diät begonnen hat: Ab dem Moment denkt man nur noch an Schokolade. Verbote machen Wünsche lauter.",
+      "frage": "Welcher Versuchung begegnest du am häufigsten, und was passiert, wenn du dagegen ankämpfst?"
+    },
+    {
+      "id": "w-angst-vor-sich",
+      "thema": "Einsamkeit",
+      "original": "Heutzutage haben die Menschen Angst vor sich.",
+      "werk": "Das Bildnis des Dorian Gray",
+      "kapitel": "Zweites Kapitel, gesprochen von Lord Henry",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/das-bildnis-des-dorian-gray/chapter/4",
+      "heute": "Geschrieben vor über 130 Jahren, wirkt es wie für heute gemacht: Wer keine Minute still sein kann, ohne zum Handy zu greifen, hat wohl Angst vor dem, was dort zu hören wäre. Das ist dieselbe Spur wie bei Schopenhauer: Wer sich selbst nicht aushält, flieht in Ablenkung.",
+      "frage": "Wovor weichst du aus, wenn du dein Handy aus Langeweile in die Hand nimmst?"
+    },
+    {
+      "id": "w-jugend",
+      "thema": "Zeit",
+      "original": "Um seine Jugend zurückzubekommen, braucht man nur seine Torheiten zu wiederholen.",
+      "werk": "Das Bildnis des Dorian Gray",
+      "kapitel": "Drittes Kapitel, gesprochen von Lord Henry",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/das-bildnis-des-dorian-gray/chapter/5",
+      "heute": "Jugend ist weniger eine Zahl als eine Haltung: neugierig sein, etwas wagen, sich blamieren dürfen. Wer sich traut, Dummheiten von früher noch einmal zu machen, zum Beispiel tanzen, ins Blaue fahren, laut lachen, fühlt sich augenblicklich jünger.",
+      "frage": "Welche Torheit aus deiner Jugend würdest du gern noch einmal erleben?"
+    },
+    {
+      "id": "w-menschheit",
+      "thema": "Gelassenheit",
+      "original": "Die Menschheit nimmt sich selber zu ernst.",
+      "werk": "Das Bildnis des Dorian Gray",
+      "kapitel": "Drittes Kapitel, gesprochen von Lord Henry",
+      "seite": "https://projekt-gutenberg.org/authors/oscar-wilde/books/das-bildnis-des-dorian-gray/chapter/5",
+      "heute": "Lord Henry nennt das die Todsünde der Welt. Wer alles zur Weltrettung hochstilisiert, vergisst, dass das meiste vorübergeht. Das ist keine Einladung zur Gleichgültigkeit, sondern zu mehr Humor: Auch ernste Dinge werden leichter, wenn man sie mit Abstand sieht.",
+      "frage": "Was nimmst du gerade zu ernst, und was bliebe übrig, wenn du darüber lächeln könntest?"
     }
   ]
 }
