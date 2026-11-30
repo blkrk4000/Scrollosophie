@@ -125,9 +125,9 @@
   };
 
   async function laden() {
-    const idx = await (await fetch("data/index.json")).json();
+    const idx = await (await fetch("data/index.json?v=0.7.1")).json();
     for (const id of idx.autoren) {
-      const d = await (await fetch("data/" + id + ".json")).json();
+      const d = await (await fetch("data/" + id + ".json?v=0.7.1")).json();
       autoren.push({ id, name: d.autor });
       d.karten.forEach(k => alle.push(Object.assign({}, k, {
         autorId: id, autor: d.autor, bild: d.bild, werk: k.werk || d.werk, jahr: k.jahr || d.jahr,
