@@ -58,8 +58,10 @@
     o.append(el("blockquote", "zitat", k.original));
     const q = el("button", "quelle"); q.type = "button";
     q.setAttribute("aria-label", "Nur Zitate von " + k.autor + " zeigen");
-    q.append(el("b", null, k.autor), el("span", null, k.werk + ", " + k.jahr));
-    if (k.kapitel) q.append(el("span", null, k.kapitel));
+    if (k.bild) { const im = el("img", "avatar"); im.src = k.bild; im.alt = ""; im.width = im.height = 44; q.append(im); }
+    const qt = el("span", "qtext"); qt.append(el("b", null, k.autor), el("span", null, k.werk + ", " + k.jahr));
+    if (k.kapitel) qt.append(el("span", null, k.kapitel));
+    q.append(qt);
     q.onclick = () => setAutor(k.autorId);
     o.append(q);
 
@@ -128,7 +130,7 @@
       const d = await (await fetch("data/" + id + ".json")).json();
       autoren.push({ id, name: d.autor });
       d.karten.forEach(k => alle.push(Object.assign({}, k, {
-        autorId: id, autor: d.autor, werk: k.werk || d.werk, jahr: k.jahr || d.jahr,
+        autorId: id, autor: d.autor, bild: d.bild, werk: k.werk || d.werk, jahr: k.jahr || d.jahr,
         quelleUrl: /^http/.test(k.seite) ? k.seite : d.quelle_basis + k.seite
       })));
     }

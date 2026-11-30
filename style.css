@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   letter-spacing:-.004em;text-wrap:pretty;hanging-punctuation:first;position:relative}
 .zitat::before{content:"\201E";position:absolute;left:-.5em}
 .zitat::after{content:"\201C"}
-.quelle{text-align:left;display:flex;flex-direction:column;gap:2px;align-self:flex-start;font-size:14px;line-height:1.35;color:var(--leise)}
+.quelle{text-align:left;display:flex;flex-direction:row;align-items:center;gap:12px;align-self:flex-start;font-size:14px;line-height:1.35;color:var(--leise)}
 .quelle b{font-weight:600;color:var(--text);font-size:15px}
 .quelle:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 
@@ -101,3 +101,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .frage p{font-size:16.5px}
   .akt{height:42px}
 }
+
+.qtext{display:flex;flex-direction:column;gap:2px}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;border:1.5px solid var(--linie);background:#efe9dc}
