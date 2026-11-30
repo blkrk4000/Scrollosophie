@@ -1,0 +1,120 @@
+(() => {
+  "use strict";
+  const params = new URLSearchParams(location.search);
+  const thema = (params.get("thema") || "schopenhauer").replace(/[^a-z0-9-]/gi, "");
+  const $ = (id) => document.getElementById(id);
+  const feed = $("feed"), chips = $("chips"), toast = $("toast");
+  const KEY = "ws-likes-" + thema;
+  const HUES = { "Glück":"#f2b45c","Gesundheit":"#6fd08c","Leben":"#c792ea","Einsamkeit":"#7cc4ff",
+                 "Menschen":"#ff8fa3","Gelassenheit":"#5fd3c4" };
+  let daten = null, filter = "Alle", likes = new Set();
+
+  try { likes = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
+  const saveLikes = () => { try { localStorage.setItem(KEY, JSON.stringify([...likes])); } catch (e) {} };
+
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const say = (msg) => {
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("show"), 1800);
+  };
+
+  function sichtbar() {
+    return daten.karten.filter(k =>
+      filter === "Alle" ? true : filter === "Gemerkt" ? likes.has(k.id) : k.thema === filter);
+  }
+
+  function renderChips() {
+    chips.replaceChildren();
+    const themen = ["Alle", ...new Set(daten.karten.map(k => k.thema)), "Gemerkt"];
+    for (const t of themen) {
+      const b = el("button", "chip", t === "Gemerkt" ? "♥ Gemerkt" : t);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(t === filter));
+      b.addEventListener("click", () => { filter = t; renderChips(); renderFeed(); });
+      chips.append(b);
+    }
+  }
+
+  async function teilen(k) {
+    const text = "„" + k.original + "“\n– " + daten.autor;
+    const url = location.href.split("#")[0].split("?")[0] + "#" + k.id;
+    try {
+      if (navigator.share) { await navigator.share({ title: daten.titel, text, url }); return; }
+      await navigator.clipboard.writeText(text + "\n" + url);
+      say("Zitat kopiert");
+    } catch (e) { /* abgebrochen */ }
+  }
+
+  function karte(k, i, n) {
+    const c = el("article", "card");
+    c.id = k.id;
+    c.style.setProperty("--hue", HUES[k.thema] || "#f2b45c");
+    c.append(el("span", "pill", k.thema));
+    c.append(el("p", "quote", k.original));
+    c.append(el("p", "src", daten.autor + " · " + k.kapitel));
+
+    const h = el("section", "heute");
+    h.append(el("h2", null, "Übersetzt in 2026"), el("p", null, k.heute));
+    c.append(h);
+
+    const f = el("section", "frage");
+    f.append(el("h2", null, "Denkanstoß"), el("p", null, k.frage));
+    c.append(f);
+
+    c.append(el("span", "count", (i + 1) + "/" + n));
+
+    const a = el("div", "actions");
+    const herz = el("button", "act", "♥");
+    herz.type = "button"; herz.setAttribute("aria-label", "Merken");
+    herz.setAttribute("aria-pressed", String(likes.has(k.id)));
+    herz.addEventListener("click", () => {
+      likes.has(k.id) ? likes.delete(k.id) : likes.add(k.id);
+      herz.setAttribute("aria-pressed", String(likes.has(k.id)));
+      saveLikes();
+    });
+    const share = el("button", "act", "↗");
+    share.type = "button"; share.setAttribute("aria-label", "Teilen");
+    share.addEventListener("click", () => teilen(k));
+    const q = el("a", "act", "§");
+    q.href = daten.quelle_basis + k.seite; q.target = "_blank"; q.rel = "noopener";
+    q.setAttribute("aria-label", "Originaltext lesen");
+    a.append(herz, share, q);
+    c.append(a);
+    return c;
+  }
+
+  function renderFeed() {
+    const liste = sichtbar();
+    feed.replaceChildren();
+    if (!liste.length) {
+      feed.append(el("div", "leer", filter === "Gemerkt"
+        ? "Noch nichts gemerkt. Tippe bei einem Zitat auf das Herz." : "Keine Zitate."));
+      return;
+    }
+    liste.forEach((k, i) => feed.append(karte(k, i, liste.length)));
+    feed.scrollTop = 0;
+  }
+
+  async function start() {
+    try {
+      const r = await fetch("data/" + thema + ".json", { cache: "no-cache" });
+      if (!r.ok) throw new Error(r.status);
+      daten = await r.json();
+    } catch (e) {
+      feed.append(el("div", "leer", "Daten konnten nicht geladen werden."));
+      return;
+    }
+    document.title = daten.titel + " · Wissensscrolling";
+    $("titel").textContent = daten.titel;
+    $("untertitel").textContent = daten.untertitel || "";
+    renderChips(); renderFeed();
+    const ziel = location.hash.slice(1);
+    if (ziel && document.getElementById(ziel)) document.getElementById(ziel).scrollIntoView();
+  }
+  start();
+})();

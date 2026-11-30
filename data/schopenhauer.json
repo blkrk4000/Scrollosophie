@@ -1,0 +1,99 @@
+{
+  "titel": "Schopenhauer",
+  "untertitel": "Wissensscrolling statt Doomscrolling",
+  "autor": "Arthur Schopenhauer",
+  "werk": "Aphorismen zur Lebensweisheit (1851)",
+  "quelle_basis": "https://www.projekt-gutenberg.org/schopenh/aphorism/",
+  "karten": [
+    {
+      "id": "gluecklich-genuegen",
+      "thema": "Glück",
+      "original": "Mit größtem Rechte sagt also Aristoteles: das Glück gehört denen, die sich selber genügen.",
+      "kapitel": "Kapitel II · Von dem, was einer ist",
+      "seite": "chap004.html",
+      "heute": "Glück, das von außen kommt, ist wie ein Handyakku bei 12 %: Du bist abhängig vom nächsten Ladekabel. Wer sich selbst genügt, hat einen eigenen Akku. Likes, Lob und Gehaltserhöhung sind nett, aber du hängst nicht mehr daran.",
+      "frage": "Woran hängt dein Wohlbefinden diese Woche: an etwas, das du selbst in der Hand hast, oder an der Reaktion anderer?"
+    },
+    {
+      "id": "gesundheit",
+      "thema": "Gesundheit",
+      "original": "Überhaupt aber beruhen 9/10 unseres Glückes allein auf der Gesundheit.",
+      "kapitel": "Kapitel II · Von dem, was einer ist",
+      "seite": "chap004.html",
+      "heute": "Gesundheit ist das Betriebssystem. Die schönste App läuft schlecht, wenn das System ruckelt. Mit Schlafmangel und Dauerstress wird selbst der Traumurlaub zäh, mit guter Verfassung macht ein ganz normaler Dienstag Spaß.",
+      "frage": "Was würdest du für dein Betriebssystem tun, wenn es eine App wäre, die du täglich brauchst?"
+    },
+    {
+      "id": "heiterkeit",
+      "thema": "Glück",
+      "original": "Wer eben fröhlich ist hat allemal Ursache es zu sein: nämlich eben diese, daß er es ist.",
+      "kapitel": "Kapitel II · Von dem, was einer ist",
+      "seite": "chap004.html",
+      "heute": "Gute Laune braucht keinen Grund, sie ist selbst der Grund. Wie ein Lieblingssong: Du fragst nicht, warum er dir gefällt, du hörst ihn einfach gern. Und umgekehrt: Dieselbe Situation fühlt sich mit schlechter Stimmung ganz anders an.",
+      "frage": "Wann hast du zuletzt gute Laune gehabt, ohne dass es einen Anlass gab?"
+    },
+    {
+      "id": "schmerz-langeweile",
+      "thema": "Leben",
+      "original": "Der allgemeine Überblick zeigt uns, als die beiden Feinde des menschlichen Glückes, den Schmerz und die Langeweile.",
+      "kapitel": "Kapitel II · Von dem, was einer ist",
+      "seite": "chap004.html",
+      "heute": "Zwei Gegner, ein Pendel: Ist alles schwer, wollen wir Ruhe. Ist alles ruhig, scrollen wir uns zu Tode. Langeweile ist der Grund, warum wir in der Warteschlange sofort zum Handy greifen.",
+      "frage": "Was machst du in den ersten 10 Sekunden Leerlauf, und was sagt das über dich?"
+    },
+    {
+      "id": "innerer-reichtum",
+      "thema": "Glück",
+      "original": "Vor diesem Elende bewahrt nichts so sicher, als der innere Reichtum, der Reichtum des Geistes.",
+      "kapitel": "Kapitel II · Von dem, was einer ist",
+      "seite": "chap004.html",
+      "heute": "Gemeint ist die Langeweile. Wer innen etwas hat, Interessen, Ideen, Neugier, ist auch im Zug ohne WLAN nicht verloren. Das ist wie ein Offline-Modus für dein Leben: Alles Wichtige ist schon heruntergeladen.",
+      "frage": "Was würdest du tun, wenn du einen ganzen Tag ohne Handy und Termine hättest?"
+    },
+    {
+      "id": "einsamkeit",
+      "thema": "Einsamkeit",
+      "original": "Denn in der Einsamkeit, als wo jeder auf sich selbst zurückgewiesen ist, da zeigt sich, was er an sich selber hat.",
+      "kapitel": "Kapitel II · Von dem, was einer ist",
+      "seite": "chap004.html",
+      "heute": "Alleinsein ist der ehrlichste Test. Ohne Publikum, Chat und Ablenkung merkst du, ob du gern mit dir selbst Zeit verbringst. Wie ein Stresstest: Erst wenn die Verbindung wegfällt, siehst du, was wirklich in dir läuft.",
+      "frage": "Fühlt sich ein Abend allein für dich eher wie Freiheit oder wie Leere an?"
+    },
+    {
+      "id": "geselligkeit",
+      "thema": "Menschen",
+      "original": "Demgemäß wird man, im ganzen, finden, daß jeder in dem Maße gesellig ist, wie er geistig arm und überhaupt gemein ist.",
+      "kapitel": "Kapitel II · Von dem, was einer ist",
+      "seite": "chap004.html",
+      "heute": "Schopenhauer teilt hier ordentlich aus, und er übertreibt bewusst. Der Kern: Wer mit sich allein nichts anfangen kann, braucht ständig Gesellschaft als Ablenkung. Heute würde er sagen: Wer nie ohne Gruppenchat ist, flieht manchmal vor sich selbst. Das ist seine Meinung, nicht die Wahrheit.",
+      "frage": "Suchst du Gesellschaft, weil du sie willst, oder weil Stille dich unruhig macht?"
+    },
+    {
+      "id": "ungeselligkeit",
+      "thema": "Einsamkeit",
+      "original": "Darum führt die Eminenz des Geistes zur Ungeselligkeit.",
+      "kapitel": "Kapitel II · Von dem, was einer ist",
+      "seite": "chap004.html",
+      "heute": "Wer viel im Kopf hat, wird wählerisch mit seiner Zeit. Nicht aus Arroganz, sondern weil Smalltalk sich anfühlt wie ein 2-Euro-Streamingabo, wenn man sonst Kino gewohnt ist. Wenige, dafür gute Gespräche statt viele flache.",
+      "frage": "Mit wem würdest du gern mehr tiefe Gespräche führen, und mit wem weniger Smalltalk?"
+    },
+    {
+      "id": "meinungen",
+      "thema": "Gelassenheit",
+      "original": "Nicht die Dinge, sondern die Meinungen über die Dinge erregen die Menschen.",
+      "kapitel": "Kapitel II · Von dem, was einer ist (Schopenhauer zitiert hier Epiktet)",
+      "seite": "chap004.html",
+      "heute": "Nicht das Ereignis nervt, sondern die Geschichte, die wir uns dazu erzählen. Eine unbeantwortete Nachricht ist nur ein Häkchen. Das Drama entsteht im Kopf: „Er ignoriert mich.“ Wer die Story ändert, ändert das Gefühl.",
+      "frage": "Welche Geschichte erzählst du dir gerade über etwas, das eigentlich nur ein Fakt ist?"
+    },
+    {
+      "id": "eitelkeit-stolz",
+      "thema": "Menschen",
+      "original": "Dementsprechend macht die Eitelkeit gesprächig, der Stolz schweigsam.",
+      "kapitel": "Kapitel IV · Von dem, was einer vorstellt",
+      "seite": "chap006.html",
+      "heute": "Eitel ist, wer gesehen werden will, deshalb Dauerstory und Dauerposting. Stolz ist, wer weiß, was er wert ist, und es nicht beweisen muss. Der Unterschied: Der Eine braucht die Bühne, der Andere nicht.",
+      "frage": "Bei welchem deiner letzten Posts oder Sätze ging es mehr um Wirkung als um Inhalt?"
+    }
+  ]
+}
