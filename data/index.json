@@ -1,1 +1,7 @@
-{ "autoren": ["schopenhauer", "wilde"] }
+{
+  "autoren": [
+    "schopenhauer",
+    "wilde",
+    "nietzsche"
+  ]
+}

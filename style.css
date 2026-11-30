@@ -104,3 +104,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .qtext{display:flex;flex-direction:column;gap:2px}
 .avatar{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;border:1.5px solid var(--linie);background:#efe9dc}
+
+:root[data-theme="dark"] .pal-nietzsche{--bg:#1f1812;--flaeche:#2d2319;--text:#f3ece2;--leise:#b3a28e;--akzent:#e9b26a;--akzent-text:#2a1a05;--linie:#44352a}
+:root[data-theme="light"] .pal-nietzsche{--bg:#f1e8dc;--flaeche:#fdf8f1;--text:#2a1c12;--leise:#6f5c4a;--akzent:#9a4a14;--akzent-text:#fff;--linie:#dccdb8}
