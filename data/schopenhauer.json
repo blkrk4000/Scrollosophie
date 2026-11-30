@@ -123,15 +123,6 @@
       "frage": "Worauf bist du stolz, das du dir selbst erarbeitet hast?"
     },
     {
-      "id": "orden",
-      "thema": "Ansehen",
-      "original": "Orden sind Wechselbriefe, gezogen auf die öffentliche Meinung: ihr Wert beruht auf dem Kredit des Ausstellers.",
-      "kapitel": "Kapitel IV · Von dem, was einer vorstellt",
-      "seite": "6",
-      "heute": "Ein Orden ist ein Scheck, der nur gilt, wenn alle ihn einlösen. Heute heißen die Orden blauer Haken, Titel, Follower-Zahl oder Statussymbol. Sie sind so viel wert wie das Vertrauen in den, der sie vergibt.",
-      "frage": "Welches Statussymbol bedeutet dir etwas, und wer garantiert eigentlich seinen Wert?"
-    },
-    {
       "id": "ruhm-ehre",
       "thema": "Ansehen",
       "original": "Ruhm muß daher erst erworben werden: die Ehre hingegen braucht bloß nicht verloren zu gehen.",
@@ -184,6 +175,51 @@
       "seite": "8",
       "heute": "Wie bei einer Ladeanzeige, die erst am Ende schneller wirkt: Als Kind dauert ein Sommer ewig, im Rückblick rast das Jahr. Die Kürze des Lebens sieht man nur von hinten. Deshalb lohnt es sich, früh so zu planen, als wüsste man es schon.",
       "frage": "Was würdest du anders priorisieren, wenn du heute schon wüsstest, wie schnell die Zeit vergeht?"
+    },
+    {
+      "id": "neid",
+      "thema": "Menschen",
+      "original": "Neid ist dem Menschen natürlich: dennoch ist er ein Laster und Unglück zugleich.",
+      "kapitel": "Kapitel V · Paränesen und Maximen",
+      "seite": "7",
+      "heute": "Neid fühlt sich normal an, und das ist er auch. Aber er funktioniert wie Dauerscrollen durch die Highlights anderer: Du vergleichst deinen Alltag mit deren besten Momenten. Dem anderen nimmt es nichts, dir nimmt es Laune.",
+      "frage": "Auf wen oder was warst du zuletzt neidisch, und was hättest du eigentlich selbst gern?"
+    },
+    {
+      "id": "zorn-taten",
+      "thema": "Gelassenheit",
+      "original": "Man darf also Zorn, oder Haß, nie anders zeigen, als in Taten.",
+      "kapitel": "Kapitel V · Paränesen und Maximen",
+      "seite": "7",
+      "heute": "Eine im Zorn abgeschickte Nachricht lässt sich nicht zurückholen. Wer wütend wird, sollte nichts sagen und nichts tippen, sondern erst handeln: Abstand nehmen, Grenze ziehen, gehen. Worte feuern nach hinten los, Taten bleiben ruhig und klar.",
+      "frage": "Welche Nachricht oder welchen Satz hättest du im Zorn lieber nicht losgeschickt?"
+    },
+    {
+      "id": "weiser-als-kopf",
+      "thema": "Leben",
+      "original": "Es gibt etwas Weiseres in uns, als der Kopf ist.",
+      "kapitel": "Kapitel V · Paränesen und Maximen",
+      "seite": "7",
+      "heute": "Die großen Entscheidungen, Partner, Job, Umzug, trifft selten die Pro-und-Contra-Tabelle. Oft ist da ein inneres Gefühl, das schon entschieden hat, bevor der Kopf eine Begründung findet. Das ist kein Freibrief gegen Nachdenken, aber ein Hinweis, das Bauchgefühl ernst zu nehmen.",
+      "frage": "Welche wichtige Entscheidung hast du aus dem Gefühl heraus getroffen, und hat sie sich bewährt?"
+    },
+    {
+      "id": "jeder-dem-andern",
+      "thema": "Menschen",
+      "original": "Denn jeder kann dem andern nur so viel sein, wie dieser ihm ist.",
+      "kapitel": "Kapitel V · Paränesen und Maximen",
+      "seite": "7",
+      "heute": "Eine Verbindung funktioniert wie WLAN: Sie klappt nur, wenn beide Seiten denselben Standard sprechen. Je ähnlicher zwei Menschen ticken, desto mehr können sie sich geben. Mit manchen reichen fünf Minuten für ein gutes Gespräch, mit anderen drei Stunden nicht.",
+      "frage": "Mit wem hast du dieses Gefühl, auf derselben Wellenlänge zu sein, und wann hast du ihn oder sie zuletzt getroffen?"
+    },
+    {
+      "id": "von-aussen",
+      "thema": "Gelassenheit",
+      "original": "Hieraus nun folgt, daß dem Menschen von außen viel weniger beizukommen ist, als man wohl meint.",
+      "kapitel": "Kapitel I · Grundeinteilung",
+      "seite": "3",
+      "heute": "Was du bist, dein Charakter und deine Haltung, steckt im Fundament. Kritik, ein schlechter Tag oder ein verlorener Job beschädigen die Fassade, aber nicht das Fundament. Du bist verletzlicher in deiner Einbildung als in Wirklichkeit.",
+      "frage": "Was an dir kann dir niemand wegnehmen, egal was passiert?"
     }
   ]
 }
