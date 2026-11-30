@@ -1,15 +1,16 @@
 (() => {
   "use strict";
   const params = new URLSearchParams(location.search);
-  const thema = (params.get("thema") || "schopenhauer").replace(/[^a-z0-9-]/gi, "");
   const $ = (id) => document.getElementById(id);
-  const feed = $("feed"), toast = $("toast"), merk = $("merk"), themeBtn = $("theme");
-  const KEY = "ws-likes-" + thema;
-  const HUES = { "Glück":"#f2b45c","Gesundheit":"#6fd08c","Geld":"#e0b341","Ansehen":"#ff9e64","Arbeit":"#6fd08c","Zeit":"#8aa4ff","Leben":"#c792ea","Einsamkeit":"#7cc4ff",
-                 "Menschen":"#ff8fa3","Gelassenheit":"#5fd3c4" };
-  let daten = null, reihenfolge = [], filter = "Alle", likes = new Set();
+  const feed = $("feed"), toast = $("toast"), merk = $("merk"), themeBtn = $("theme"), titel = $("titel");
+  const KEY = "ws-likes";
+  const HUES = { "Glück":"#f2b45c","Gesundheit":"#6fd08c","Geld":"#e0b341","Ansehen":"#ff9e64","Arbeit":"#6fd08c",
+    "Zeit":"#8aa4ff","Leben":"#c792ea","Einsamkeit":"#7cc4ff","Menschen":"#ff8fa3","Gelassenheit":"#5fd3c4",
+    "Wahrheit":"#9ad1ff" };
+  let alle = [], autoren = [], autorFilter = (params.get("autor") || "").toLowerCase(), nurGemerkt = false;
+  let likes = new Set();
 
-  try { likes = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
+  try { likes = new Set(JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("ws-likes-schopenhauer") || "[]")); } catch (e) {}
   const saveLikes = () => { try { localStorage.setItem(KEY, JSON.stringify([...likes])); } catch (e) {} };
 
   const el = (tag, cls, text) => {
@@ -22,17 +23,28 @@
     toast.textContent = msg; toast.classList.add("show");
     clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("show"), 1800);
   };
+  const zahl = () => { $("merkzahl").textContent = likes.size; };
 
   function sichtbar() {
-    return reihenfolge.filter(k =>
-      filter === "Gemerkt" ? likes.has(k.id) : true);
+    return alle.filter(k => (!autorFilter || k.autorId === autorFilter) && (!nurGemerkt || likes.has(k.id)));
+  }
+  function kopf() {
+    const a = autoren.find(x => x.id === autorFilter);
+    titel.textContent = a ? a.name + " ✕" : "Wissensscrolling";
+    titel.setAttribute("aria-label", a ? "Autorenfilter aufheben" : "Wissensscrolling");
+    document.title = a ? a.name + " · Wissensscrolling" : "Wissensscrolling";
+  }
+  function setAutor(id) {
+    autorFilter = id; kopf(); renderFeed();
+    const u = new URL(location.href); id ? u.searchParams.set("autor", id) : u.searchParams.delete("autor");
+    history.replaceState(null, "", u.pathname + u.search);
   }
 
   async function teilen(k) {
-    const text = "„" + k.original + "“\n– " + daten.autor;
+    const text = "„" + k.original + "“\n– " + k.autor;
     const url = location.href.split("#")[0].split("?")[0] + "#" + k.id;
     try {
-      if (navigator.share) { await navigator.share({ title: daten.titel, text, url }); return; }
+      if (navigator.share) { await navigator.share({ title: "Wissensscrolling", text, url }); return; }
       await navigator.clipboard.writeText(text + "\n" + url);
       say("Zitat kopiert");
     } catch (e) { /* abgebrochen */ }
@@ -44,7 +56,11 @@
     c.style.setProperty("--hue", HUES[k.thema] || "#f2b45c");
     c.append(el("span", "pill", k.thema));
     c.append(el("p", "quote", k.original));
-    c.append(el("p", "src", daten.autor + " · " + k.kapitel));
+    const src = el("button", "src", k.autor + " · " + (k.werk ? k.werk + " · " : "") + k.kapitel);
+    src.type = "button";
+    src.setAttribute("aria-label", "Nur Zitate von " + k.autor + " zeigen");
+    src.addEventListener("click", () => setAutor(k.autorId));
+    c.append(src);
 
     const h = el("section", "heute");
     h.append(el("h2", null, "Einfach erklärt"), el("p", null, k.heute));
@@ -70,7 +86,7 @@
     share.type = "button"; share.setAttribute("aria-label", "Teilen");
     share.addEventListener("click", () => teilen(k));
     const q = el("a", "act", "§");
-    q.href = daten.quelle_basis + k.seite; q.target = "_blank"; q.rel = "noopener";
+    q.href = k.quelleUrl; q.target = "_blank"; q.rel = "noopener";
     q.setAttribute("aria-label", "Originaltext lesen");
     a.append(herz, share, q);
     c.append(a);
@@ -81,7 +97,7 @@
     const liste = sichtbar();
     feed.replaceChildren();
     if (!liste.length) {
-      feed.append(el("div", "leer", filter === "Gemerkt"
+      feed.append(el("div", "leer", nurGemerkt
         ? "Noch nichts gemerkt. Tippe bei einem Zitat auf das Herz." : "Keine Zitate."));
       return;
     }
@@ -89,11 +105,17 @@
     feed.scrollTop = 0;
   }
 
-  function zahl() { $("merkzahl").textContent = likes.size; }
+  const shuffle = (arr) => {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  };
 
   merk.addEventListener("click", () => {
-    filter = filter === "Gemerkt" ? "Alle" : "Gemerkt";
-    merk.setAttribute("aria-pressed", String(filter === "Gemerkt"));
+    nurGemerkt = !nurGemerkt;
+    merk.setAttribute("aria-pressed", String(nurGemerkt));
     renderFeed();
   });
   const icon = () => { themeBtn.textContent = document.documentElement.dataset.theme === "light" ? "☾" : "☀"; };
@@ -105,24 +127,34 @@
     const m = document.querySelector('meta[name="theme-color"]');
     if (m) m.content = t === "light" ? "#f6f3ec" : "#0e1116";
   });
+  titel.addEventListener("click", () => { if (autorFilter) setAutor(""); });
 
   async function start() {
     try {
-      const r = await fetch("data/" + thema + ".json", { cache: "no-cache" });
-      if (!r.ok) throw new Error(r.status);
-      daten = await r.json();
+      const idx = await (await fetch("data/index.json", { cache: "no-cache" })).json();
+      const dateien = await Promise.all(idx.autoren.map(async (id) => {
+        const r = await fetch("data/" + id + ".json", { cache: "no-cache" });
+        if (!r.ok) throw new Error(id);
+        return [id, await r.json()];
+      }));
+      for (const [id, d] of dateien) {
+        autoren.push({ id, name: d.autor });
+        for (const k of d.karten) {
+          const seite = k.seite || "";
+          alle.push(Object.assign({}, k, {
+            autorId: id, autor: d.autor,
+            werk: k.werk || "",
+            quelleUrl: /^https?:/.test(seite) ? seite : (d.quelle_basis || "") + seite
+          }));
+        }
+      }
     } catch (e) {
       feed.append(el("div", "leer", "Daten konnten nicht geladen werden."));
       return;
     }
-    reihenfolge = daten.karten.slice();
-    for (let i = reihenfolge.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [reihenfolge[i], reihenfolge[j]] = [reihenfolge[j], reihenfolge[i]];
-    }
-    document.title = daten.titel + " · Wissensscrolling";
-    $("titel").textContent = daten.titel;
-    zahl(); renderFeed();
+    if (!autoren.some(a => a.id === autorFilter)) autorFilter = "";
+    shuffle(alle);
+    kopf(); zahl(); renderFeed();
     const ziel = location.hash.slice(1);
     if (ziel && document.getElementById(ziel)) document.getElementById(ziel).scrollIntoView();
   }

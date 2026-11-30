@@ -14,7 +14,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--s
 .top{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;
   padding:calc(env(safe-area-inset-top) + 10px) 14px 18px;
   background:linear-gradient(var(--bg) 60%,transparent)}
-.top h1{font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.top h1{font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.titel{all:unset;cursor:pointer;color:var(--accent);font:inherit;letter-spacing:inherit;text-transform:inherit}
 .tools{display:flex;gap:8px}
 .tool{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;
   min-width:44px;height:38px;padding:0 13px;font:600 15px var(--sans);cursor:pointer}
@@ -36,7 +37,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--s
   }
 .quote::before{content:"\201C";display:block;font-size:64px;line-height:1;height:34px;overflow:hidden;
   color:var(--ht);opacity:.9}
-.src{font-size:12px;color:var(--muted);margin-top:-6px}
+.src{all:unset;display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:-6px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .heute{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .heute h2,.frage h2{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px}
 .heute p{font-size:15.5px;line-height:1.5;color:var(--soft)}
