@@ -1,6 +1,6 @@
 {
   "name": "schopenhauer",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "private": true,
   "description": "Wissensscrolling: Schopenhauer-Zitate als Feed",
   "license": "MIT"
