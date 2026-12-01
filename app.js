@@ -32,10 +32,10 @@
 
   function kopf() {
     const a = autoren.find(x => x.id === autorFilter);
-    titel.textContent = a ? a.name + " ✕" : "Wissensscrolling";
+    titel.textContent = a ? a.name + " ✕" : "Scrollosophie";
     if (a) titel.dataset.filter = "1"; else delete titel.dataset.filter;
-    titel.setAttribute("aria-label", a ? "Filter „" + a.name + "“ aufheben" : "Wissensscrolling");
-    document.title = a ? a.name + " – Wissensscrolling" : "Wissensscrolling";
+    titel.setAttribute("aria-label", a ? "Filter „" + a.name + "“ aufheben" : "Scrollosophie");
+    document.title = a ? a.name + " – Scrollosophie" : "Scrollosophie";
   }
   function setAutor(id) {
     autorFilter = id; kopf(); renderFeed();
@@ -125,9 +125,9 @@
   };
 
   async function laden() {
-    const idx = await (await fetch("data/index.json?v=0.8.4")).json();
+    const idx = await (await fetch("data/index.json?v=0.9.0")).json();
     for (const id of idx.autoren) {
-      const d = await (await fetch("data/" + id + ".json?v=0.8.4")).json();
+      const d = await (await fetch("data/" + id + ".json?v=0.9.0")).json();
       autoren.push({ id, name: d.autor });
       d.karten.forEach(k => alle.push(Object.assign({}, k, {
         autorId: id, autor: d.autor, bild: d.bild, werk: k.werk || d.werk, jahr: k.jahr || d.jahr,
